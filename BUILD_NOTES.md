@@ -1,6 +1,5 @@
-# Notas para o build (thread de compilação)
-- O app ainda NÃO foi compilado: a sessão em que foi escrito não acessava o Google Maven. Espere erros de compilação simples (APIs Compose/Material3, ícones, pdfbox TextPosition, rememberGraphicsLayer/toImageBitmap, KSP do Room).
-- Instale o SDK real: cmdline-tools → `sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"`; crie `local.properties` com `sdk.dir=`.
-- Versões: AGP 8.10.1, Kotlin 2.1.21, KSP 2.1.21-2.0.1, Gradle 8.14.3 (wrapper incluído), Compose BOM 2025.05.01.
-- Ordem: `./gradlew :core-music:test` (43 testes devem passar) → `:app:assembleDebug` → corrigir erros → testes Robolectric/Roborazzi de telas em vários tamanhos → `:app:assembleRelease`.
-- Entregar o APK em /mnt/project-files/cifra-master/dist/CifraMaster-<versão>.apk.
+# Notas de build
+- O código vive em https://github.com/rccolmati-png/Cifra-Master (branch main). Esta pasta é uma cópia.
+- O ambiente de nuvem do Claude não acessa o Google Maven (dl.google.com), então o APK é compilado pelo GitHub Actions (.github/workflows/android.yml): testes do core-music → assembleDebug → testes de tela Robolectric/Roborazzi (4 tamanhos + escuro) → assembleRelease.
+- Cada build publica APKs e capturas no branch `builds` (force-push). Para buscar: `git fetch --depth 1 <repo> builds`.
+- Assinatura: se os segredos KEYSTORE_BASE64, KEYSTORE_PASSWORD e KEY_ALIAS existirem no repositório, o release usa essa chave (keystore/ nesta pasta). Sem eles, usa a chave debug do runner, que muda a cada build.
