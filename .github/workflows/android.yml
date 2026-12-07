@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -44,6 +47,27 @@ jobs:
 
       - name: Compilar APK release
         run: ./gradlew :app:assembleRelease --stacktrace
+
+      - name: Copiar APK e capturas para dist/
+        if: always()
+        run: |
+          mkdir -p dist/telas
+          cp app/build/outputs/apk/release/*.apk dist/CifraMaster-1.0.0.apk 2>/dev/null || true
+          cp app/build/outputs/apk/debug/*.apk dist/CifraMaster-1.0.0-debug.apk 2>/dev/null || true
+          cp app/build/outputs/roborazzi/*.png dist/telas/ 2>/dev/null || true
+          find app/build/test-results -name '*.xml' -exec cp {} dist/telas/ \; 2>/dev/null || true
+          ls -laR dist
+
+      - name: Publicar no branch "builds"
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          cd dist
+          git init -q -b builds
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Build ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" builds
 
       - name: Publicar artefatos
         if: always()

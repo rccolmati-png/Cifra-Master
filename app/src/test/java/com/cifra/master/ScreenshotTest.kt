@@ -31,7 +31,7 @@ abstract class ScreenshotTestBase(private val device: String) {
     }
 
     private fun openTab(label: String) {
-        compose.onAllNodesWithContentDescription(label).onFirst().performClick()
+        compose.onAllNodesWithContentDescription(label, useUnmergedTree = true).onFirst().performClick()
     }
 
     @Test
@@ -53,5 +53,5 @@ class ScreenshotPhone : ScreenshotTestBase("celular")
 @Config(sdk = [34], qualifiers = "w800dp-h1280dp-xhdpi")
 class ScreenshotTablet : ScreenshotTestBase("tablet")
 
-@Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi-night")
+@Config(sdk = [34], qualifiers = "w411dp-h891dp-night-xxhdpi")
 class ScreenshotPhoneDark : ScreenshotTestBase("celular_escuro")
