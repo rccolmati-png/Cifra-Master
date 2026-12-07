@@ -216,6 +216,9 @@ private fun Header(nav: NavHostController) {
 
 @Composable
 private fun FeatureCard(title: String, subtitle: String, accent: Color, art: @Composable (Color) -> Unit, onClick: () -> Unit) {
+    // No tema escuro, clareia a cor de destaque para manter o contraste com o fundo.
+    @Suppress("NAME_SHADOWING")
+    val accent = if (CifraTheme.brand.isDark) androidx.compose.ui.graphics.lerp(accent, Color.White, 0.55f) else accent
     PaperCard(Modifier.fillMaxWidth(), onClick = onClick, contentPadding = 0.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(

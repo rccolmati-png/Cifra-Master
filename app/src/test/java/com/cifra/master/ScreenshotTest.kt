@@ -2,6 +2,7 @@ package com.cifra.master
 
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -41,6 +42,8 @@ abstract class ScreenshotTestBase(private val device: String) {
         openTab("Músicas"); shot("03_musicas")
         openTab("Campos"); shot("04_campos")
         openTab("Ferramentas"); shot("05_ferramentas")
+        openTab("Acordes")
+        compose.onAllNodesWithText("Cm").onFirst().performClick(); shot("06_acorde_detalhe")
     }
 }
 

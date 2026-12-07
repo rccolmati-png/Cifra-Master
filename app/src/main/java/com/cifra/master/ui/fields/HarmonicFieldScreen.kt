@@ -67,6 +67,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.cifra.master.music.Chord
@@ -129,7 +130,7 @@ fun HarmonicFieldScreen(nav: NavHostController) {
             Text("Compare dois tons: acordes em comum, graus, funções e distância.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(10.dp))
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                listOf(false to "Tríades", true to "Tétrades (com sétima)").forEachIndexed { i, (v, l) ->
+                listOf(false to "Tríades", true to "Tétrades (com 7ª)").forEachIndexed { i, (v, l) ->
                     SegmentedButton(selected = tetrads == v, onClick = { tetrads = v }, shape = SegmentedButtonDefaults.itemShape(i, 2)) { Text(l) }
                 }
             }
@@ -224,7 +225,14 @@ private fun DegreeCell(fc: FieldChord, common: Boolean, modifier: Modifier, onCl
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(fc.roman, style = MaterialTheme.typography.labelSmall, color = color, maxLines = 1)
-        Text(fc.chord.symbol, style = MaterialTheme.typography.titleSmall, fontFamily = SheetMono, maxLines = 1, textAlign = TextAlign.Center)
+        // Cifras longas (ex.: F#m7(b5)) encolhem para caber na célula em telas estreitas.
+        androidx.compose.foundation.text.BasicText(
+            fc.chord.symbol,
+            Modifier.padding(horizontal = 2.dp),
+            style = MaterialTheme.typography.titleSmall.copy(fontFamily = SheetMono, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurface),
+            maxLines = 1,
+            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = MaterialTheme.typography.titleSmall.fontSize),
+        )
     }
 }
 
